@@ -1,0 +1,284 @@
+/* Custom Styles for Photonic Society */
+
+:root {
+    --photonic-blue: #0072CE;
+    --photonic-orange: #F7941D;
+    --photonic-cyan: #00A9E0;
+    --photonic-dark: #050505;
+    --photonic-gray: #707070;
+}
+
+body {
+    background-color: var(--photonic-dark);
+    color: white;
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--photonic-blue);
+    box-shadow: 0 0 20px rgba(0, 114, 206, 0.2);
+    transform: translateY(-5px);
+}
+
+/* Photonic Glows */
+.glow-text {
+    text-shadow: 0 0 10px rgba(0, 114, 206, 0.5), 0 0 20px rgba(0, 114, 206, 0.2);
+}
+
+.glow-text-orange {
+    text-shadow: 0 0 10px rgba(247, 148, 29, 0.5), 0 0 20px rgba(247, 148, 29, 0.2);
+}
+
+.text-gradient-photonic {
+    background: linear-gradient(90deg, var(--photonic-blue), var(--photonic-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tailwind Overrides to match brand colors */
+.text-photonic-blue { color: var(--photonic-blue) !important; }
+.bg-photonic-blue { background-color: var(--photonic-blue) !important; }
+.border-photonic-blue { border-color: var(--photonic-blue) !important; }
+
+.text-photonic-cyan { color: var(--photonic-cyan) !important; }
+.bg-photonic-cyan { background-color: var(--photonic-cyan) !important; }
+.border-photonic-cyan { border-color: var(--photonic-cyan) !important; }
+
+.text-photonic-purple { color: var(--photonic-orange) !important; } /* Map purple to orange */
+.bg-photonic-purple { background-color: var(--photonic-orange) !important; }
+.border-photonic-purple { border-color: var(--photonic-orange) !important; }
+
+.glow-text-purple {
+    text-shadow: 0 0 10px rgba(247, 148, 29, 0.5), 0 0 20px rgba(247, 148, 29, 0.2) !important;
+}
+
+.brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+#canvas-container > div.inset-0 {
+    background-image: radial-gradient(circle at 50% 50%, rgba(0,114,206,0.1), transparent 50%) !important;
+}
+
+.neon-line {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--photonic-cyan), transparent);
+    box-shadow: 0 0 10px var(--photonic-cyan);
+}
+
+.glow-border {
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.glow-border-purple {
+    box-shadow: 0 0 15px rgba(157, 0, 255, 0.3);
+}
+
+/* Buttons */
+.btn-photonic {
+    position: relative;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--photonic-blue);
+    color: var(--photonic-blue);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.btn-photonic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.btn-photonic:hover::before {
+    left: 100%;
+}
+
+.btn-photonic:hover {
+    color: white;
+    background: var(--photonic-blue);
+    box-shadow: 0 0 20px var(--photonic-blue), 0 0 40px var(--photonic-blue);
+}
+
+/* Nav Link Animation */
+.nav-link {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--photonic-cyan);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Section Title Styling */
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 3rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--photonic-blue), transparent);
+}
+
+/* Grid Patterns */
+.bg-grid {
+    background-size: 40px 40px;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Image Hover Zoom */
+.zoom-container {
+    overflow: hidden;
+}
+
+/* Hide Statistics Section as per request */
+#about .grid-cols-2 {
+    display: none !important;
+}
+
+.zoom-container img {
+    transition: transform 0.5s ease;
+}
+
+.zoom-container:hover img {
+    transform: scale(1.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Navbar Logo Placement via CSS */
+nav .flex.items-center.gap-2 {
+    position: relative !important;
+    width: 180px !important;
+    height: 48px !important;
+    background: url('logo.png') no-repeat center left / contain !important;
+    margin-right: 1rem;
+}
+
+nav .flex.items-center.gap-2 > * {
+    display: none !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--photonic-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222;
+    border-radius: 10px;
+}
+
+/* Webmaster name change via CSS injection */
+h3.text-photonic-cyan.text-center:has(+ p.text-gray-500:contains("Webmaster")) {
+    font-size: 0 !important;
+}
+
+h3.text-photonic-cyan.text-center:has(+ p.text-gray-500:contains("Webmaster"))::before {
+    content: "G YASHASWINI";
+    font-size: 1.5rem !important;
+    display: block;
+}
+
+/* Fallback for blocked or failed external images */
+.group.relative.overflow-hidden.rounded-2xl.glass-card .h-48 {
+    background: var(--photonic-dark);
+    position: relative;
+}
+
+.group.relative.overflow-hidden.rounded-2xl.glass-card .h-48::before {
+    content: "Image Loading...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--photonic-gray);
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    z-index: 0;
+}
+
+.group.relative.overflow-hidden.rounded-2xl.glass-card .h-48 img {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fallback fonts if Google Fonts fail */
+body, .font-\['Inter'\] {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.font-\['Orbitron'\] {
+    font-family: 'Orbitron', 'Trebuchet MS', Arial, sans-serif !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--photonic-blue);
+}

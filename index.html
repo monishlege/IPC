@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photonic Society | Illuminating the Future</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        photonic: {
+                            blue: '#00D4FF',
+                            purple: '#9D00FF',
+                            cyan: '#00FFF0',
+                            dark: '#050505',
+                            glass: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #00D4FF, 0 0 10px #00D4FF' },
+                            '100%': { boxShadow: '0 0 20px #00FFF0, 0 0 30px #00FFF0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-photonic-dark text-white font-['Inter'] selection:bg-photonic-cyan selection:text-photonic-dark overflow-x-hidden">
+    
+    <!-- Animated Background -->
+    <div id="canvas-container" class="fixed inset-0 -z-10 pointer-events-none">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,212,255,0.1),transparent_50%)]"></div>
+        <div class="absolute top-0 left-0 w-full h-full opacity-20" id="particles-js"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 py-5 px-6 lg:px-12 flex justify-between items-center glass">
+        <div class="flex items-center gap-3">
+            <img src="logo.png?v=2" alt="IEEE Photonics Society" loading="eager" class="h-20 w-auto block" style="filter: brightness(1.1); max-height: 80px; object-fit: contain;">
+        </div>
+
+        <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#home" class="nav-link text-sm uppercase tracking-widest hover:text-photonic-cyan transition-colors">Home</a>
+                <a href="#about" class="nav-link text-sm uppercase tracking-widest hover:text-photonic-cyan transition-colors">About</a>
+                <a href="#pillars" class="nav-link text-sm uppercase tracking-widest hover:text-photonic-cyan transition-colors">Pillars</a>
+                <a href="#events" class="nav-link text-sm uppercase tracking-widest hover:text-photonic-cyan transition-colors">Events</a>
+                <a href="#team" class="nav-link text-sm uppercase tracking-widest hover:text-photonic-cyan transition-colors">Team</a>
+            </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-2xl text-photonic-blue focus:outline-none">
+            <i class="fas fa-bars"></i>
+            <i class="fas fa-times hidden"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-photonic-dark/95 backdrop-blur-xl hidden flex-col items-center justify-center gap-8 md:hidden">
+        <a href="#home" class="text-2xl font-['Orbitron'] hover:text-photonic-blue transition-colors">HOME</a>
+        <a href="#about" class="text-2xl font-['Orbitron'] hover:text-photonic-blue transition-colors">ABOUT</a>
+        <a href="#pillars" class="text-2xl font-['Orbitron'] hover:text-photonic-blue transition-colors">PILLARS</a>
+        <a href="#events" class="text-2xl font-['Orbitron'] hover:text-photonic-blue transition-colors">EVENTS</a>
+        <a href="#team" class="text-2xl font-['Orbitron'] hover:text-photonic-blue transition-colors">TEAM</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 px-6 lg:px-24 overflow-hidden bg-grid">
+            <div class="container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-photonic-cyan font-['Orbitron'] tracking-[0.3em] text-sm mb-4 uppercase">Illuminating the Frontiers of Science</h2>
+                    <h1 class="text-5xl lg:text-7xl font-['Orbitron'] font-extrabold leading-tight mb-6">
+                        MASTERING THE <br>
+                        <span class="text-gradient-photonic glow-text">SPEED OF LIGHT</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-10 max-w-lg leading-relaxed">
+                        The Photonic Society is a premier student organization dedicated to the study and application of Light Science, Laser Technology, and Optical Engineering. Join us in shaping the future of communication and quantum technologies.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <a href="#events" class="px-8 py-3 border border-white/20 hover:border-white transition-all rounded-sm font-['Orbitron'] text-xs tracking-widest uppercase flex items-center gap-2 group">
+                            Upcoming Events
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative reveal">
+                    <div class="w-full aspect-square relative flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-photonic-blue/20 to-photonic-purple/20 rounded-full animate-pulse-slow blur-3xl"></div>
+                        <div class="relative z-10 w-4/5 h-4/5 border border-photonic-blue/30 rounded-full animate-[spin_20s_linear_infinite] flex items-center justify-center p-8">
+                            <div class="w-full h-full border border-photonic-purple/30 rounded-full animate-[spin_15s_linear_infinite_reverse] flex items-center justify-center p-8">
+                                <div class="w-full h-full border border-photonic-cyan/30 rounded-full animate-[spin_10s_linear_infinite] flex items-center justify-center">
+                                    <i class="fas fa-atom text-7xl text-photonic-blue animate-float"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-10 right-0 glass-card p-4 rounded-lg animate-float" style="animation-delay: -2s">
+                            <i class="fas fa-laser-cutter text-photonic-cyan mb-2"></i>
+                            <p class="text-[10px] font-['Orbitron']">LASER TECH</p>
+                        </div>
+                        <div class="absolute bottom-10 left-0 glass-card p-4 rounded-lg animate-float" style="animation-delay: -4s">
+                            <i class="fas fa-project-diagram text-photonic-purple mb-2"></i>
+                            <p class="text-[10px] font-['Orbitron']">FIBER OPTICS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+                <i class="fas fa-chevron-down text-photonic-blue"></i>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-6 lg:px-24">
+            <div class="container mx-auto">
+                <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+                    <h2 class="section-title text-3xl md:text-4xl font-bold">ABOUT THE SOCIETY</h2>
+                    <p class="text-gray-400 mt-6 text-lg">
+                        Founded in 2026, the Photonic Society is a hub for innovation in light-based technologies. We bridge the gap between theoretical optics and industrial application, fostering a community of future engineers and scientists.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 0.1s">
+                        <div class="w-14 h-14 bg-photonic-blue/10 rounded-lg flex items-center justify-center mb-6 border border-photonic-blue/30">
+                            <i class="fas fa-bullseye text-photonic-blue text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-photonic-cyan">Our Mission</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            To empower students with practical knowledge in photonics and optical engineering through research, workshops, and industry collaboration.
+                        </p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 0.2s">
+                        <div class="w-14 h-14 bg-photonic-purple/10 rounded-lg flex items-center justify-center mb-6 border border-photonic-purple/30">
+                            <i class="fas fa-eye text-photonic-purple text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-photonic-purple">Our Vision</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            To become a globally recognized student chapter of IEEE Photonics, leading the way in sustainable light-based solutions for the 21st century.
+                        </p>
+                    </div>
+                    <div class="glass-card p-8 rounded-2xl reveal" style="transition-delay: 0.3s">
+                        <div class="w-14 h-14 bg-photonic-cyan/10 rounded-lg flex items-center justify-center mb-6 border border-photonic-cyan/30">
+                            <i class="fas fa-atom text-photonic-cyan text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-photonic-cyan">Innovation</h3>
+                        <p class="text-gray-400 leading-relaxed">
+                            Exploring the quantum limits of light to develop next-generation sensors, communication systems, and medical diagnostics.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 glass p-10 rounded-3xl reveal">
+                    <div class="text-center">
+                        <h4 class="text-4xl font-bold text-photonic-blue mb-2 glow-text">500+</h4>
+                        <p class="text-gray-500 uppercase tracking-tighter text-xs">Active Members</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-4xl font-bold text-photonic-purple mb-2 glow-text-purple">25+</h4>
+                        <p class="text-gray-500 uppercase tracking-tighter text-xs">Research Papers</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-4xl font-bold text-photonic-cyan mb-2 glow-text">12</h4>
+                        <p class="text-gray-500 uppercase tracking-tighter text-xs">Industry Partners</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-4xl font-bold text-white mb-2">50+</h4>
+                        <p class="text-gray-500 uppercase tracking-tighter text-xs">Annual Events</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Pillars Section -->
+        <section id="pillars" class="py-24 px-6 lg:px-24 bg-gradient-to-b from-photonic-dark to-photonic-dark/50">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="section-title text-3xl md:text-4xl font-bold">CORE PILLARS</h2>
+                    <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                        Our foundation is built upon four fundamental principles that guide every initiative and research project at the IEEE Photonics Society.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Pillar 1 -->
+                    <div class="group p-8 rounded-2xl glass-card reveal hover:border-photonic-blue transition-all duration-500" style="transition-delay: 0.1s">
+                        <div class="w-16 h-16 bg-photonic-blue/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform border border-photonic-blue/20">
+                            <i class="fas fa-microscope text-photonic-blue text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-white group-hover:text-photonic-blue transition-colors">Advanced Research</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Pushing the boundaries of optical science through student-led research in fiber optics, quantum photonics, and laser applications.
+                        </p>
+                    </div>
+                    <!-- Pillar 2 -->
+                    <div class="group p-8 rounded-2xl glass-card reveal hover:border-photonic-purple transition-all duration-500" style="transition-delay: 0.2s">
+                        <div class="w-16 h-16 bg-photonic-purple/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform border border-photonic-purple/20">
+                            <i class="fas fa-graduation-cap text-photonic-purple text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-white group-hover:text-photonic-purple transition-colors">Technical Education</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Bridging the gap between theory and practice with hands-on workshops, certified training, and technical seminars.
+                        </p>
+                    </div>
+                    <!-- Pillar 3 -->
+                    <div class="group p-8 rounded-2xl glass-card reveal hover:border-photonic-cyan transition-all duration-500" style="transition-delay: 0.3s">
+                        <div class="w-16 h-16 bg-photonic-cyan/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform border border-photonic-cyan/20">
+                            <i class="fas fa-users-viewfinder text-photonic-cyan text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-white group-hover:text-photonic-cyan transition-colors">Global Collaboration</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Connecting our members with industry experts, alumni, and other IEEE chapters worldwide to foster professional growth.
+                        </p>
+                    </div>
+                    <!-- Pillar 4 -->
+                    <div class="group p-8 rounded-2xl glass-card reveal hover:border-white transition-all duration-500" style="transition-delay: 0.4s">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform border border-white/20">
+                            <i class="fas fa-lightbulb text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-['Orbitron'] text-xl mb-4 text-white transition-colors">Social Innovation</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Applying light-based technologies to solve community challenges through sustainable energy and energy-efficient communication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="py-24 px-6 lg:px-24 bg-photonic-dark/50">
+            <div class="container mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                    <div>
+                        <h2 class="section-title text-3xl md:text-4xl font-bold">UPCOMING EVENTS</h2>
+                        <p class="text-gray-400 mt-4 max-w-xl">
+                            Join our workshops, webinars, and conferences to stay updated with the latest in photonics.
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-20">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Event 1 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" alt="Photonics Genesis" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-blue text-photonic-dark font-bold px-3 py-1 rounded text-sm">27 MAR</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-blue text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> Friday, 27 March 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-blue transition-colors">Photonics Genesis</h3>
+                                <p class="text-gray-400 text-sm mb-4">Official Chapter Launch & Demo Day. Experience live laser & spectrum demos and join the IEEE Photonics Society.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Official Chapter Launch</li>
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Live Laser & Spectrum Demos</li>
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Membership Drive</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Main Auditorium</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal" style="transition-delay: 0.1s">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="Ideathon" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-blue text-photonic-dark font-bold px-3 py-1 rounded text-sm">21 SEP</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-blue text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> Monday, 21 September 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-blue transition-colors">Research Ideathon</h3>
+                                <p class="text-gray-400 text-sm mb-4">Proposal competition in Bio photonics, LiFi, and Optical Sensors. Mentorship for the best ideas.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Research Proposal Comp</li>
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Bio photonics & LiFi</li>
+                                    <li><i class="fas fa-check text-photonic-blue mr-2"></i>Expert Mentorship</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Seminar Hall</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event 4 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal" style="transition-delay: 0.2s">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=800" alt="Awareness Campaign" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-purple text-white font-bold px-3 py-1 rounded text-sm">10-15 APR</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-purple text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> 10–15 April 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-purple transition-colors">"Why Photonics?" Week</h3>
+                                <p class="text-gray-400 text-sm mb-4">Awareness campaign through posters, classroom talks, and social media outreach across the campus.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Poster Campaigns</li>
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Classroom Talks</li>
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Social Media Outreach</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Campus Wide</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event 6 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal" style="transition-delay: 0.3s">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=800" alt="Career pathways" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-purple text-white font-bold px-3 py-1 rounded text-sm">08 DEC</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-purple text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> Tuesday, 8 December 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-purple transition-colors">Career Pathways Meet</h3>
+                                <p class="text-gray-400 text-sm mb-4">Interaction with alumni and industry professionals. Guidance on higher studies and career opportunities.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Alumni Interaction</li>
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Industry Networking</li>
+                                    <li><i class="fas fa-check text-photonic-purple mr-2"></i>Career Guidance</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Placement Cell</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event 7 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal" style="transition-delay: 0.4s">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=800" alt="School Outreach" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-cyan text-photonic-dark font-bold px-3 py-1 rounded text-sm">17 AUG</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-cyan text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> Monday, 17 August 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-cyan transition-colors">Light Up Education</h3>
+                                <p class="text-gray-400 text-sm mb-4">School outreach program with optics demonstrations and STEM awareness in government schools.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>Optics Demonstrations</li>
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>STEM Awareness</li>
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>Community Outreach</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Local School</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Event 8 -->
+                        <div class="group relative overflow-hidden rounded-2xl glass-card reveal" style="transition-delay: 0.5s">
+                            <div class="h-48 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800" alt="Green Photonics" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                                <div class="absolute top-4 left-4 bg-photonic-cyan text-photonic-dark font-bold px-3 py-1 rounded text-sm">10 NOV</div>
+                                <div class="absolute top-4 right-4 bg-white/10 backdrop-blur-md text-white text-[10px] font-['Orbitron'] px-3 py-1 rounded-full border border-white/20 tracking-widest uppercase animate-pulse">Coming Soon</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 text-photonic-cyan text-xs font-bold mb-2 uppercase tracking-tighter">
+                                    <i class="fas fa-calendar-alt"></i> Tuesday, 10 November 2026
+                                </div>
+                                <h3 class="text-xl font-['Orbitron'] mb-3 group-hover:text-photonic-cyan transition-colors">Green Photonics Drive</h3>
+                                <p class="text-gray-400 text-sm mb-4">Energy-efficient communication awareness drive and campus exhibition on green technologies.</p>
+                                <ul class="text-xs text-gray-500 space-y-1 mb-6">
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>Energy-Efficient Tech</li>
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>Campus Exhibition</li>
+                                    <li><i class="fas fa-check text-photonic-cyan mr-2"></i>Sustainability Awareness</li>
+                                </ul>
+                                <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                                    <span class="text-xs text-gray-500"><i class="fas fa-map-marker-alt mr-1"></i> Main Campus</span>
+                                    <button class="text-photonic-cyan text-sm font-bold opacity-50 cursor-not-allowed">Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="py-24 px-6 lg:px-24">
+            <div class="container mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="section-title text-3xl md:text-4xl font-bold">OUR TEAM</h2>
+                    <p class="text-gray-400 mt-6 max-w-2xl mx-auto">
+                        Meet the brilliant minds steering the Photonic Society towards excellence in optical research and student development.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <!-- Faculty Advisor -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.1s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-user-tie text-5xl text-photonic-blue/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-blue text-center">Dr. R Rajaramakrishna</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Faculty Advisor</p>
+                    </div>
+                    <!-- Chairman -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.2s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-user text-5xl text-photonic-purple/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-purple text-center">Monish R</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Chairman</p>
+                    </div>
+                    <!-- Vice Chairman -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.3s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-user text-5xl text-photonic-cyan/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-cyan text-center">Poorvi Hattimattur</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Vice Chairman</p>
+                    </div>
+                    <!-- Secretary -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.4s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-user text-5xl text-white/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-white text-center">Manasa TGR</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Secretary</p>
+                    </div>
+                    <!-- Creative Mind -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.5s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-5xl text-photonic-blue/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-blue text-center">Vishwas S</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Creative Mind</p>
+                    </div>
+                    <!-- Treasure -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.6s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-coins text-5xl text-photonic-purple/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-purple text-center">Lavanya Srinivasa</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Treasure</p>
+                    </div>
+                    <!-- Webmaster -->
+                    <div class="reveal group w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]" style="transition-delay: 0.7s">
+                        <div class="relative overflow-hidden rounded-2xl mb-4 aspect-square glass-card flex items-center justify-center">
+                            <i class="fas fa-code text-5xl text-photonic-cyan/30"></i>
+                        </div>
+                        <h3 class="text-2xl font-['Orbitron'] text-photonic-cyan text-center">G YASHASWINI</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center uppercase tracking-[0.2em]">Webmaster</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-16 px-6 lg:px-24 border-t border-white/5 bg-photonic-dark/80 backdrop-blur-lg">
+            <div class="container mx-auto flex flex-col items-center">
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
+                    <div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center border border-white/10 overflow-hidden shadow-2xl">
+                        <img src="logo.png?v=2" alt="IEEE Photonics Society Logo" class="w-full h-full object-contain p-3">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-2xl md:text-3xl font-bold text-photonic-blue tracking-tight">IEEE Photonics Society</h2>
+                        <p class="text-lg text-gray-300 font-medium">CITNC Student Branch Chapter</p>
+                    </div>
+                </div>
+                
+                <div class="text-center space-y-4">
+                    <p class="text-xl text-white font-medium tracking-wide">Cambridge Institute of Technology North Campus</p>
+                    <p class="text-sm text-gray-500 mt-6">© 2026 IEEE Photonics Society Student Branch. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
